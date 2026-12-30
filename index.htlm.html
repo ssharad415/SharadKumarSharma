@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharad Kumar Sharma | शरद कुमार शर्मा — Portfolio & Digital Journal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Lora, Inter, and Noto Serif Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF8F5',
+                        'paper-warm': '#F3EFE9',
+                        ink: '#1F1E1C',
+                        'ink-muted': '#5C5852',
+                        terracotta: '#9E472A',
+                        'terracotta-dark': '#80371F',
+                        'terracotta-soft': '#F4E8E3',
+                        stone: '#E5E0D8',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Lora', 'Noto Serif Devanagari', 'serif'],
+                        editorial: ['Lora', 'Noto Serif Devanagari', 'serif'],
+                        sans: ['Inter', 'Noto Serif Devanagari', 'sans-serif'],
+                        devanagari: ['Noto Serif Devanagari', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1F1E1C;
+            font-family: 'Inter', 'Noto Serif Devanagari', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Subtle paper grain overlay */
+        .paper-texture {
+            background-image: radial-gradient(rgba(31, 30, 28, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        /* Smooth modal/drawer animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+        /* Custom book spine shadow */
+        .book-cover {
+            box-shadow:
+                inset 6px 0 12px rgba(255, 255, 255, 0.12),
+                inset -2px 0 6px rgba(0, 0, 0, 0.25),
+                12px 16px 32px -6px rgba(31, 30, 28, 0.22);
+        }
+    </style>
+</head>
+<body class="paper-texture antialiased selection:bg-terracotta-soft selection:text-terracotta">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full bg-paper/90 backdrop-blur-md border-b border-stone transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Mark -->
+                <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+                    <span class="w-9 h-9 rounded-full bg-terracotta text-paper flex items-center justify-center font-serif text-lg font-semibold tracking-tight group-hover:bg-terracotta-dark transition-colors">
+                        S
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold leading-none text-ink tracking-tight" data-i18n="brandName">
+                            Sharad Kumar Sharma
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-ink-muted mt-0.5" data-i18n="brandTagline">
+                            Engineering &bull; Literature &bull; Philosophy
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-muted">
+                    <a href="#home" class="hover:text-terracotta transition-colors" data-i18n="navHome">Home</a>
+                    <a href="#tech" class="hover:text-terracotta transition-colors" data-i18n="navTech">Tech & Validation</a>
+                    <a href="#essays" class="hover:text-terracotta transition-colors" data-i18n="navEssays">Essays</a>
+                    <a href="#poetry" class="hover:text-terracotta transition-colors" data-i18n="navPoetry">Poetry & Books</a>
+                    <a href="#about" class="hover:text-terracotta transition-colors" data-i18n="navAbout">About</a>
+                </nav>
+
+                <!-- Right Controls: Language Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Working Bilingual Toggle -->
+                    <button id="langToggle" onclick="toggleLanguage()" aria-label="Toggle Language"
+                        class="flex items-center rounded-full border border-stone bg-paper-warm p-1 text-xs font-semibold tracking-wide hover:border-terracotta transition-colors cursor-pointer">
+                        <span id="langEnBadge" class="px-2.5 py-1 rounded-full bg-ink text-paper transition-all">EN</span>
+                        <span id="langHiBadge" class="px-2.5 py-1 rounded-full text-ink-muted font-devanagari transition-all">हिं</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Open Menu"
+                        class="md:hidden p-2 rounded-lg border border-stone text-ink hover:bg-paper-warm transition-colors">
+                        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-stone bg-paper px-4 pt-3 pb-5 space-y-2 shadow-sm">
+            <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-paper-warm" data-i18n="navHome">Home</a>
+            <a href="#tech" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-paper-warm" data-i18n="navTech">Tech & Validation</a>
+            <a href="#essays" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-paper-warm" data-i18n="navEssays">Essays</a>
+            <a href="#poetry" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-paper-warm" data-i18n="navPoetry">Poetry & Books</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-paper-warm" data-i18n="navAbout">About</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero / Home Section -->
+        <section id="home" class="relative pt-14 pb-20 sm:pt-24 sm:pb-28 border-b border-stone">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-medium tracking-wide mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                        <span data-i18n="heroBadge">Senior Validation Engineer &bull; Author &bull; Poet</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-semibold text-ink leading-[1.12] tracking-tight mb-6" data-i18n="heroTitle">
+                        Bridging rigorous engineering with literature, verse, and philosophical inquiry.
+                    </h1>
+                    <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mb-10 font-editorial" data-i18n="heroSubtitle">
+                        Welcome to my digital journal—a unified home for over 11 years of life sciences CSV/CSA validation, modern AI/LLM evaluation automation, long-form essays on consciousness, and original Devanagari poetry.
+                    </p>
+                </div>
+
+                <!-- Quick-Jump Section Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-12">
+                    <a href="#tech" class="group p-5 rounded-xl bg-white/80 border border-stone hover:border-terracotta hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">01</span>
+                                <svg class="w-4 h-4 text-ink-muted group-hover:text-terracotta group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-1.5" data-i18n="jumpTechTitle">Tech & Validation</h3>
+                            <p class="text-sm text-ink-muted leading-relaxed" data-i18n="jumpTechDesc">CSV/CSA, GxP compliance, and Python-based AI/LLM evaluation frameworks.</p>
+                        </div>
+                    </a>
+
+                    <a href="#essays" class="group p-5 rounded-xl bg-white/80 border border-stone hover:border-terracotta hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">02</span>
+                                <svg class="w-4 h-4 text-ink-muted group-hover:text-terracotta group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-1.5" data-i18n="jumpEssaysTitle">Essays & Reflections</h3>
+                            <p class="text-sm text-ink-muted leading-relaxed" data-i18n="jumpEssaysDesc">Long-form writings on AI, physics, human consciousness, and modern thought.</p>
+                        </div>
+                    </a>
+
+                    <a href="#poetry" class="group p-5 rounded-xl bg-white/80 border border-stone hover:border-terracotta hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">03</span>
+                                <svg class="w-4 h-4 text-ink-muted group-hover:text-terracotta group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-1.5" data-i18n="jumpPoetryTitle">Poetry & Books</h3>
+                            <p class="text-sm text-ink-muted leading-relaxed" data-i18n="jumpPoetryDesc">Devanagari literature, illustrated manuscripts, and हृदयद्वार: अमूर्त.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Featured Highlight Strip -->
+                <div class="rounded-xl bg-paper-warm border border-stone px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted">
+                        <span class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                            <strong class="text-ink font-medium" data-i18n="statExp">11+ Years</strong> <span data-i18n="statExpLabel">Life Sciences Validation</span>
+                        </span>
+                        <span class="hidden sm:inline text-stone">|</span>
+                        <span class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                            <strong class="text-ink font-medium" data-i18n="statCert">Microsoft Azure AI</strong> <span data-i18n="statCertLabel">Fundamentals (2026)</span>
+                        </span>
+                        <span class="hidden sm:inline text-stone">|</span>
+                        <span class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                            <strong class="text-ink font-medium font-devanagari">हृदयद्वार: अमूर्त</strong> <span data-i18n="statBookLabel">Published May 2026</span>
+                        </span>
+                    </div>
+                    <a href="#about" class="text-xs font-semibold uppercase tracking-wider text-terracotta hover:text-terracotta-dark whitespace-nowrap" data-i18n="heroConnectLink">
+                        Read Bio & Connect &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Tech & Validation Section -->
+        <section id="tech" class="py-20 sm:py-24 border-b border-stone">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="techEyebrow">Technical Portfolio</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink" data-i18n="techTitle">Tech & Validation</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter -->
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+                        <button onclick="filterTech('all')" data-filter="all"
+                            class="tech-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all bg-ink text-paper cursor-pointer" data-i18n="filterAll">
+                            All
+                        </button>
+                        <button onclick="filterTech('validation')" data-filter="validation"
+                            class="tech-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all bg-paper-warm text-ink-muted border border-stone hover:border-terracotta cursor-pointer" data-i18n="filterValidation">
+                            Validation & GxP
+                        </button>
+                        <button onclick="filterTech('ai')" data-filter="ai"
+                            class="tech-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all bg-paper-warm text-ink-muted border border-stone hover:border-terracotta cursor-pointer" data-i18n="filterAI">
+                            AI & Automation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tech Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1: CSV / CSA -->
+                    <article class="tech-card p-6 rounded-xl bg-white border border-stone flex flex-col justify-between hover:shadow-md transition-shadow" data-category="validation">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-paper-warm text-terracotta text-[11px] font-semibold uppercase tracking-wider mb-4" data-i18n="card1Tag">
+                                Validation & GxP
+                            </span>
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-3" data-i18n="card1Title">
+                                Life Sciences CSV / CSA & GxP Compliance
+                            </h3>
+                            <p class="text-sm text-ink-muted leading-relaxed mb-5" data-i18n="card1Desc">
+                                End-to-end Computer System Validation and Assurance across regulated pharmaceutical environments. Expertise in authoring IQ/OQ/PQ protocols, risk assessments, and maintaining audit readiness.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-stone">
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">21 CFR Part 11</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">EU Annex 11</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">GAMP 5</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">Veeva</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">CTMS / EDC / LIMS</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: AI & LLM Evaluation -->
+                    <article class="tech-card p-6 rounded-xl bg-white border border-stone flex flex-col justify-between hover:shadow-md transition-shadow" data-category="ai">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-terracotta-soft text-terracotta text-[11px] font-semibold uppercase tracking-wider mb-4" data-i18n="card2Tag">
+                                AI & Automation
+                            </span>
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-3" data-i18n="card2Title">
+                                AI & LLM Evaluation Automation
+                            </h3>
+                            <p class="text-sm text-ink-muted leading-relaxed mb-5" data-i18n="card2Desc">
+                                Designing automated evaluation harnesses for generative AI systems—focusing on hallucination detection, faithfulness metrics, RAG pipeline benchmarking, and safety guardrails.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-stone">
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">Python</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">Pytest</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">Playwright</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">DeepEval</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">Ragas</span>
+                            <span class="px-2.5 py-1 text-[11px] rounded-md bg-paper text-ink-muted border border-stone">LangChain</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Certification Highlight -->
+                    <article class="tech-card p-6 rounded-xl bg-paper-warm border border-terracotta/30 flex flex-col justify-between hover:shadow-md transition-shadow" data-category="ai">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-block px-2.5 py-1 rounded bg-white text-terracotta text-[11px] font-semibold uppercase tracking-wider border border-stone" data-i18n="card3Tag">
+                                    Certification
+                                </span>
+                                <span class="text-xs font-semibold text-ink-muted">2026</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-3" data-i18n="card3Title">
+                                Microsoft Azure AI Fundamentals
+                            </h3>
+                            <p class="text-sm text-ink-muted leading-relaxed mb-5" data-i18n="card3Desc">
+                                Verified foundational mastery of cloud-based AI workloads, responsible AI principles, machine learning concepts, natural language processing, and generative AI services on Microsoft Azure.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 pt-4 border-t border-stone text-xs font-medium text-terracotta">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span data-i18n="card3Footer">AI-900 &bull; Certified Credential</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Essays & Reflections Section -->
+        <section id="essays" class="py-20 sm:py-24 border-b border-stone">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="essaysEyebrow">Digital Journal</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink" data-i18n="essaysTitle">Essays & Reflections</h2>
+                    </div>
+                    <!-- Add Post / Draft Button -->
+                    <button onclick="openDraftModal()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-terracotta text-terracotta text-xs font-semibold uppercase tracking-wider hover:bg-terracotta hover:text-paper transition-colors cursor-pointer self-start sm:self-auto">
+                        <span>+</span>
+                        <span data-i18n="addPostBtn">Add Post / Draft</span>
+                    </button>
+                </div>
+
+                <!-- Essays List Container -->
+                <div id="essaysGrid" class="space-y-6">
+                    <!-- Dynamic essay cards injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Poetry & Books Section -->
+        <section id="poetry" class="py-20 sm:py-24 bg-paper-warm border-b border-stone">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="poetryEyebrow">Devanagari Literature</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink mb-4" data-i18n="poetryTitle">Poetry & Books</h2>
+                    <p class="text-ink-muted font-editorial leading-relaxed" data-i18n="poetrySubtitle">
+                        Original Hindi verse, philosophical meditations, and illustrated adaptations of classical Indian epic literature.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Featured Published Book Card -->
+                    <div class="lg:col-span-7 bg-paper rounded-2xl border border-stone p-6 sm:p-8 flex flex-col sm:flex-row gap-7 items-center sm:items-start shadow-sm">
+                        <!-- Artistic Typographic Book Cover -->
+                        <div class="w-44 sm:w-48 shrink-0 aspect-[2/3] rounded-r-md rounded-l-sm bg-gradient-to-br from-[#2B1F1B] via-[#3A261E] to-[#9E472A] text-paper p-5 flex flex-col justify-between book-cover relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#FAF8F5 1px, transparent 1px); background-size: 14px 14px;"></div>
+                            <div class="relative z-10 text-[10px] tracking-[0.25em] uppercase text-paper/70 text-center border-b border-paper/20 pb-2">
+                                काव्य संग्रह
+                            </div>
+                            <div class="relative z-10 text-center my-auto">
+                                <div class="font-devanagari text-2xl font-bold leading-snug tracking-wide text-[#F7ECE6]">
+                                    हृदयद्वार:<br/>अमूर्त
+                                </div>
+                                <div class="w-8 h-px bg-paper/40 mx-auto my-3"></div>
+                                <div class="text-[11px] font-serif italic text-paper/80">Hridyadwar: Amurt</div>
+                            </div>
+                            <div class="relative z-10 text-center font-devanagari text-xs text-paper/85">
+                                शरद कुमार शर्मा
+                            </div>
+                        </div>
+
+                        <!-- Book Details -->
+                        <div class="flex-1 text-center sm:text-left">
+                            <span class="inline-block px-2.5 py-1 rounded bg-terracotta-soft text-terracotta text-[11px] font-semibold uppercase tracking-wider mb-3" data-i18n="bookTag">
+                                Published Book &bull; May 2026
+                            </span>
+                            <h3 class="font-devanagari text-3xl font-semibold text-ink mb-1">हृदयद्वार: अमूर्त</h3>
+                            <p class="font-serif italic text-lg text-ink-muted mb-4">Hridyadwar: Amurt</p>
+                            <p class="text-sm text-ink-muted leading-relaxed mb-5" data-i18n="bookDesc">
+                                A self-published collection of original Hindi poetry exploring the quiet doorways of the human heart, abstraction, longing, and inner stillness. Published via Pothi.com.
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs text-ink-muted">
+                                <span class="px-3 py-1.5 rounded-md bg-paper-warm border border-stone font-medium" data-i18n="bookPublisher">Publisher: Pothi.com</span>
+                                <span class="px-3 py-1.5 rounded-md bg-paper-warm border border-stone font-medium" data-i18n="bookLang">Language: Hindi (Devanagari)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Manuscript & Sample Verse -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Featured Manuscript -->
+                        <div class="bg-paper rounded-2xl border border-stone p-6 shadow-sm">
+                            <span class="inline-block px-2.5 py-1 rounded bg-paper-warm text-ink-muted text-[11px] font-semibold uppercase tracking-wider mb-3 border border-stone" data-i18n="manuscriptTag">
+                                Illustrated Manuscript
+                            </span>
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-2" data-i18n="manuscriptTitle">The Booklet</h3>
+                            <p class="text-sm text-ink-muted leading-relaxed" data-i18n="manuscriptDesc">
+                                27 pages of original rhyming verse in Devanagari adapting classical Indian epic literature, thoughtfully paired with illustrations.
+                            </p>
+                        </div>
+
+                        <!-- Sample Devanagari Verse Display Card -->
+                        <div class="bg-paper rounded-2xl border border-stone p-6 sm:p-7 relative overflow-hidden">
+                            <div class="absolute top-3 right-4 font-serif text-6xl text-terracotta/10 leading-none select-none">&rdquo;</div>
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta mb-4" data-i18n="verseLabel">
+                                Featured Verse
+                            </p>
+                            <blockquote class="font-devanagari text-lg sm:text-xl text-ink leading-loose mb-4">
+                                मौन के उस पार जो संवाद रहता है,<br/>
+                                शब्द से पहले वही अहसास रहता है।<br/>
+                                द्वार खुलते हैं जहाँ बस भाव के संगम,<br/>
+                                उस अमूर्त ही में हृदय आबाद रहता है।
+                            </blockquote>
+                            <cite class="block not-italic text-xs text-ink-muted font-medium">
+                                &mdash; <span class="font-devanagari">शरद कुमार शर्मा</span> <span class="text-stone mx-1">|</span> <span data-i18n="verseSource">From Hridyadwar: Amurt</span>
+                            </cite>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. About & Connect Section -->
+        <section id="about" class="py-20 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- Bio Column -->
+                    <div class="lg:col-span-6">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="aboutEyebrow">About & Connect</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink mb-6" data-i18n="aboutTitle">
+                            Sharad Kumar Sharma
+                        </h2>
+                        <p class="text-base text-ink-muted font-editorial leading-relaxed mb-4" data-i18n="aboutBio1">
+                            I am a Senior Validation Engineer with over 11 years of experience safeguarding quality and compliance in life sciences (CSV/CSA, GxP, 21 CFR Part 11), now expanding into automated evaluation of AI and Large Language Models.
+                        </p>
+                        <p class="text-base text-ink-muted font-editorial leading-relaxed mb-8" data-i18n="aboutBio2">
+                            Away from validation protocols and Python test suites, I am an author, poet, and philosophical thinker writing in both English and Hindi—exploring where human consciousness, classical literature, and emerging intelligence intersect.
+                        </p>
+
+                        <!-- Social Links -->
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-paper text-sm font-medium hover:bg-terracotta transition-colors">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                                LinkedIn
+                            </a>
+                            <a href="#poetry"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-stone bg-paper-warm text-ink text-sm font-medium hover:border-terracotta transition-colors">
+                                <span data-i18n="pothiLink">Pothi.com Book</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Column -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-white rounded-2xl border border-stone p-6 sm:p-8 shadow-sm">
+                            <h3 class="font-serif text-2xl font-semibold text-ink mb-2" data-i18n="contactHeading">Send a Note</h3>
+                            <p class="text-sm text-ink-muted mb-6" data-i18n="contactSub">
+                                Whether it's about CSV/CSA, AI evaluation, essays, or poetry—I'd love to hear from you.
+                            </p>
+
+                            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label for="contactName" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5" data-i18n="labelName">Name</label>
+                                    <input type="text" id="contactName" required
+                                        class="w-full px-4 py-2.5 rounded-lg bg-paper border border-stone text-sm text-ink focus:outline-none focus:border-terracotta transition-colors">
+                                </div>
+                                <div>
+                                    <label for="contactEmail" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5" data-i18n="labelEmail">Email</label>
+                                    <input type="email" id="contactEmail" required
+                                        class="w-full px-4 py-2.5 rounded-lg bg-paper border border-stone text-sm text-ink focus:outline-none focus:border-terracotta transition-colors">
+                                </div>
+                                <div>
+                                    <label for="contactMessage" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5" data-i18n="labelMessage">Message</label>
+                                    <textarea id="contactMessage" rows="4" required
+                                        class="w-full px-4 py-2.5 rounded-lg bg-paper border border-stone text-sm text-ink focus:outline-none focus:border-terracotta transition-colors resize-none"></textarea>
+                                </div>
+                                <button type="submit"
+                                    class="w-full py-3 rounded-lg bg-terracotta text-paper text-sm font-semibold tracking-wide hover:bg-terracotta-dark transition-colors cursor-pointer" data-i18n="sendBtn">
+                                    Send Message
+                                </button>
+                            </form>
+
+                            <!-- Confirmation Feedback -->
+                            <div id="contactSuccess" class="hidden mt-4 p-4 rounded-lg bg-terracotta-soft border border-terracotta/30 text-sm text-terracotta font-medium">
+                                <span data-i18n="contactSuccessMsg">Thank you for your note! Your message has been recorded in this demo session.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-stone bg-paper-warm py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+            <p data-i18n="footerCopy">&copy; 2026 Sharad Kumar Sharma. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="#home" class="hover:text-terracotta transition-colors" data-i18n="backToTop">Back to Top &uarr;</a>
+                <button onclick="toggleLanguage()" class="px-3 py-1 rounded-full border border-stone bg-paper hover:border-terracotta transition-colors cursor-pointer font-medium">
+                    <span id="footerLangLabel">हिन्दी में पढ़ें</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Essay Reader Modal -->
+    <div id="essayModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade" onclick="if(event.target === this) closeEssayModal()">
+        <div class="bg-paper w-full max-w-2xl max-h-[85vh] rounded-2xl border border-stone shadow-2xl flex flex-col overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-stone flex items-center justify-between bg-paper-warm">
+                <span id="modalMeta" class="text-xs font-semibold uppercase tracking-wider text-terracotta">Essay &bull; 5 min read</span>
+                <button onclick="closeEssayModal()" aria-label="Close" class="p-1.5 rounded-full hover:bg-stone/50 text-ink-muted hover:text-ink transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+                <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-snug"></h3>
+                <div id="modalBody" class="text-base text-ink-muted font-editorial leading-relaxed space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Post / Draft Drawer Modal -->
+    <div id="draftModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade" onclick="if(event.target === this) closeDraftModal()">
+        <div class="bg-paper w-full max-w-lg rounded-2xl border border-stone shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-stone flex items-center justify-between bg-paper-warm">
+                <h3 class="font-serif text-xl font-semibold text-ink" data-i18n="draftModalTitle">Add Essay / Draft (Local Preview)</h3>
+                <button onclick="closeDraftModal()" aria-label="Close" class="p-1.5 rounded-full hover:bg-stone/50 text-ink-muted hover:text-ink transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form onsubmit="handleAddDraft(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1" data-i18n="draftTitleLabel">Title</label>
+                    <input type="text" id="draftTitle" required placeholder="e.g., Notes on Silence and Code"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-stone text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1" data-i18n="draftExcerptLabel">Short Excerpt</label>
+                    <textarea id="draftExcerpt" rows="3" required placeholder="Write a brief summary or opening paragraph..."
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-stone text-sm focus:outline-none focus:border-terracotta resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeDraftModal()" class="px-4 py-2 rounded-lg border border-stone text-sm text-ink-muted hover:bg-paper-warm cursor-pointer" data-i18n="cancelBtn">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-terracotta text-paper text-sm font-medium hover:bg-terracotta-dark cursor-pointer" data-i18n="publishDraftBtn">Add to Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        let currentLang = 'en';
+
+        // Complete Bilingual Dictionary (EN / HI)
+        const i18n = {
+            en: {
+                brandName: "Sharad Kumar Sharma",
+                brandTagline: "Engineering • Literature • Philosophy",
+                navHome: "Home",
+                navTech: "Tech & Validation",
+                navEssays: "Essays",
+                navPoetry: "Poetry & Books",
+                navAbout: "About",
+                heroBadge: "Senior Validation Engineer • Author • Poet",
+                heroTitle: "Bridging rigorous engineering with literature, verse, and philosophical inquiry.",
+                heroSubtitle: "Welcome to my digital journal—a unified home for over 11 years of life sciences CSV/CSA validation, modern AI/LLM evaluation automation, long-form essays on consciousness, and original Devanagari poetry.",
+                jumpTechTitle: "Tech & Validation",
+                jumpTechDesc: "CSV/CSA, GxP compliance, and Python-based AI/LLM evaluation frameworks.",
+                jumpEssaysTitle: "Essays & Reflections",
+                jumpEssaysDesc: "Long-form writings on AI, physics, human consciousness, and modern thought.",
+                jumpPoetryTitle: "Poetry & Books",
+                jumpPoetryDesc: "Devanagari literature, illustrated manuscripts, and हृदयद्वार: अमूर्त.",
+                statExp: "11+ Years",
+                statExpLabel: "Life Sciences Validation",
+                statCert: "Microsoft Azure AI",
+                statCertLabel: "Fundamentals (2026)",
+                statBookLabel: "Published May 2026",
+                heroConnectLink: "Read Bio & Connect →",
+                techEyebrow: "Technical Portfolio",
+                techTitle: "Tech & Validation",
+                filterAll: "All",
+                filterValidation: "Validation & GxP",
+                filterAI: "AI & Automation",
+                card1Tag: "Validation & GxP",
+                card1Title: "Life Sciences CSV / CSA & GxP Compliance",
+                card1Desc: "End-to-end Computer System Validation and Assurance across regulated pharmaceutical environments. Expertise in authoring IQ/OQ/PQ protocols, risk assessments, and maintaining audit readiness.",
+                card2Tag: "AI & Automation",
+                card2Title: "AI & LLM Evaluation Automation",
+                card2Desc: "Designing automated evaluation harnesses for generative AI systems—focusing on hallucination detection, faithfulness metrics, RAG pipeline benchmarking, and safety guardrails.",
+                card3Tag: "Certification",
+                card3Title: "Microsoft Azure AI Fundamentals",
+                card3Desc: "Verified foundational mastery of cloud-based AI workloads, responsible AI principles, machine learning concepts, natural language processing, and generative AI services on Microsoft Azure.",
+                card3Footer: "AI-900 • Certified Credential",
+                essaysEyebrow: "Digital Journal",
+                essaysTitle: "Essays & Reflections",
+                addPostBtn: "Add Post / Draft",
+                readEssayBtn: "Read Essay →",
+                poetryEyebrow: "Devanagari Literature",
+                poetryTitle: "Poetry & Books",
+                poetrySubtitle: "Original Hindi verse, philosophical meditations, and illustrated adaptations of classical Indian epic literature.",
+                bookTag: "Published Book • May 2026",
+                bookDesc: "A self-published collection of original Hindi poetry exploring the quiet doorways of the human heart, abstraction, longing, and inner stillness. Published via Pothi.com.",
+                bookPublisher: "Publisher: Pothi.com",
+                bookLang: "Language: Hindi (Devanagari)",
+                manuscriptTag: "Illustrated Manuscript",
+                manuscriptTitle: "The Booklet",
+                manuscriptDesc: "27 pages of original rhyming verse in Devanagari adapting classical Indian epic literature, thoughtfully paired with illustrations.",
+                verseLabel: "Featured Verse",
+                verseSource: "From Hridyadwar: Amurt",
+                aboutEyebrow: "About & Connect",
+                aboutTitle: "Sharad Kumar Sharma",
+                aboutBio1: "I am a Senior Validation Engineer with over 11 years of experience safeguarding quality and compliance in life sciences (CSV/CSA, GxP, 21 CFR Part 11), now expanding into automated evaluation of AI and Large Language Models.",
+                aboutBio2: "Away from validation protocols and Python test suites, I am an author, poet, and philosophical thinker writing in both English and Hindi—exploring where human consciousness, classical literature, and emerging intelligence intersect.",
+                pothiLink: "Pothi.com Book",
+                contactHeading: "Send a Note",
+                contactSub: "Whether it's about CSV/CSA, AI evaluation, essays, or poetry—I'd love to hear from you.",
+                labelName: "Name",
+                labelEmail: "Email",
+                labelMessage: "Message",
+                sendBtn: "Send Message",
+                contactSuccessMsg: "Thank you for your note! Your message has been recorded in this demo session.",
+                footerCopy: "© 2026 Sharad Kumar Sharma. All rights reserved.",
+                backToTop: "Back to Top ↑",
+                draftModalTitle: "Add Essay / Draft (Local Preview)",
+                draftTitleLabel: "Title",
+                draftExcerptLabel: "Short Excerpt",
+                cancelBtn: "Cancel",
+                publishDraftBtn: "Add to Session",
+                footerLangSwitch: "हिन्दी में पढ़ें"
+            },
+            hi: {
+                brandName: "शरद कुमार शर्मा",
+                brandTagline: "इंजीनियरिंग • साहित्य • दर्शन",
+                navHome: "मुख्य पृष्ठ",
+                navTech: "तकनीक व वैलिडेशन",
+                navEssays: "निबंध",
+                navPoetry: "कविता व पुस्तकें",
+                navAbout: "परिचय",
+                heroBadge: "सीनियर वैलिडेशन इंजीनियर • लेखक • कवि",
+                heroTitle: "सटीक इंजीनियरिंग का साहित्य, कविता और दार्शनिक चिंतन से संगम।",
+                heroSubtitle: "मेरी डिजिटल डायरी में आपका स्वागत है—यह लाइफ साइंसेज CSV/CSA वैलिडेशन के 11+ वर्षों के अनुभव, आधुनिक AI/LLM मूल्यांकन ऑटोमेशन, चेतना पर आधारित निबंधों और मौलिक देवनागरी काव्य का एकीकृत मंच है।",
+                jumpTechTitle: "तकनीक व वैलिडेशन",
+                jumpTechDesc: "CSV/CSA, GxP अनुपालन और Python आधारित AI/LLM मूल्यांकन फ्रेमवर्क।",
+                jumpEssaysTitle: "निबंध व चिंतन",
+                jumpEssaysDesc: "AI, भौतिकी, मानवीय चेतना और आधुनिक विचारधारा पर विस्तृत लेख।",
+                jumpPoetryTitle: "कविता व पुस्तकें",
+                jumpPoetryDesc: "देवनागरी साहित्य, सचित्र पांडुलिपियाँ और 'हृदयद्वार: अमूर्त'।",
+                statExp: "11+ वर्ष",
+                statExpLabel: "लाइफ साइंसेज वैलिडेशन",
+                statCert: "Microsoft Azure AI",
+                statCertLabel: "फंडामेंटल्स (2026)",
+                statBookLabel: "मई 2026 में प्रकाशित",
+                heroConnectLink: "परिचय व संपर्क →",
+                techEyebrow: "तकनीकी पोर्टफोलियो",
+                techTitle: "तकनीक व वैलिडेशन",
+                filterAll: "सभी",
+                filterValidation: "वैलिडेशन व GxP",
+                filterAI: "AI व ऑटोमेशन",
+                card1Tag: "वैलिडेशन व GxP",
+                card1Title: "लाइफ साइंसेज CSV / CSA व GxP अनुपालन",
+                card1Desc: "विनियमित फार्मास्युटिकल प्रणालियों में एंड-टू-एंड कंप्यूटर सिस्टम वैलिडेशन और एश्योरेंस। IQ/OQ/PQ प्रोटोकॉल लेखन, जोखिम मूल्यांकन और ऑडिट तैयारी में गहन अनुभव।",
+                card2Tag: "AI व ऑटोमेशन",
+                card2Title: "AI व LLM मूल्यांकन ऑटोमेशन",
+                card2Desc: "जेनरेटिव AI सिस्टम के लिए स्वचालित मूल्यांकन फ्रेमवर्क—हैलोसिनेशन पहचान, सटीकता मापन, RAG पाइपलाइन बेंचमार्किंग और सुरक्षा गार्डरेल्स पर केंद्रित।",
+                card3Tag: "प्रमाणन",
+                card3Title: "Microsoft Azure AI फंडामेंटल्स",
+                card3Desc: "Microsoft Azure पर क्लाउड-आधारित AI वर्कलोड, जिम्मेदार AI सिद्धांतों, मशीन लर्निंग, NLP और जेनरेटिव AI सेवाओं की प्रमाणित समझ।",
+                card3Footer: "AI-900 • प्रमाणित क्रेडेंशियल",
+                essaysEyebrow: "डिजिटल डायरी",
+                essaysTitle: "निबंध व चिंतन",
+                addPostBtn: "नया लेख / ड्राफ्ट जोड़ें",
+                readEssayBtn: "पूरा लेख पढ़ें →",
+                poetryEyebrow: "देवनागरी साहित्य",
+                poetryTitle: "कविता व पुस्तकें",
+                poetrySubtitle: "मौलिक हिंदी काव्य, दार्शनिक चिंतन और शास्त्रीय भारतीय महाकाव्य साहित्य के सचित्र रूपांतरण।",
+                bookTag: "प्रकाशित पुस्तक • मई 2026",
+                bookDesc: "हृदय के शांत द्वारों, अमूर्त भावनाओं, प्रतीक्षा और आंतरिक स्थिरता को टटोलता मौलिक हिंदी कविताओं का स्व-प्रकाशित संग्रह। Pothi.com द्वारा प्रकाशित।",
+                bookPublisher: "प्रकाशक: Pothi.com",
+                bookLang: "भाषा: हिंदी (देवनागरी)",
+                manuscriptTag: "सचित्र पांडुलिपि",
+                manuscriptTitle: "द बुकलेट (The Booklet)",
+                manuscriptDesc: "शास्त्रीय भारतीय महाकाव्य साहित्य पर आधारित देवनागरी में 27 पृष्ठों का मौलिक तुकांत काव्य, सुंदर चित्रों के साथ।",
+                verseLabel: "चयनित पंक्तियाँ",
+                verseSource: "'हृदयद्वार: अमूर्त' से",
+                aboutEyebrow: "परिचय व संपर्क",
+                aboutTitle: "शरद कुमार शर्मा",
+                aboutBio1: "मैं एक सीनियर वैलिडेशन इंजीनियर हूँ, जिसे लाइफ साइंसेज (CSV/CSA, GxP, 21 CFR Part 11) में गुणवत्ता और अनुपालन सुनिश्चित करने का 11+ वर्षों का अनुभव है। वर्तमान में मैं AI और LLM मूल्यांकन ऑटोमेशन के क्षेत्र में कार्य कर रहा हूँ।",
+                aboutBio2: "वैलिडेशन प्रोटोकॉल और Python कोड से परे, मैं एक लेखक, कवि और चिंतक हूँ। मैं अंग्रेजी और हिंदी दोनों भाषाओं में मानवीय चेतना, शास्त्रीय साहित्य और उभरती बुद्धिमत्ता के संगम पर लिखता हूँ।",
+                pothiLink: "Pothi.com पर पुस्तक",
+                contactHeading: "संदेश भेजें",
+                contactSub: "CSV/CSA, AI मूल्यांकन, निबंध या कविता—किसी भी विषय पर संवाद के लिए आपका स्वागत है।",
+                labelName: "नाम",
+                labelEmail: "ईमेल",
+                labelMessage: "संदेश",
+                sendBtn: "संदेश भेजें",
+                contactSuccessMsg: "आपके संदेश के लिए धन्यवाद! यह संदेश इस डेमो सत्र में दर्ज कर लिया गया है।",
+                footerCopy: "© 2026 शरद कुमार शर्मा। सर्वाधिकार सुरक्षित।",
+                backToTop: "शीर्ष पर जाएँ ↑",
+                draftModalTitle: "नया निबंध / ड्राफ्ट जोड़ें (लोकल प्रीव्यू)",
+                draftTitleLabel: "शीर्षक",
+                draftExcerptLabel: "संक्षिप्त अंश",
+                cancelBtn: "रद्द करें",
+                publishDraftBtn: "सत्र में जोड़ें",
+                footerLangSwitch: "Read in English"
+            }
+        };
+
+        // Essays Data (featured LinkedIn essay + 2 ready-to-replace placeholders)
+        let essays = [
+            {
+                id: 1,
+                category: { en: "Featured LinkedIn Essay", hi: "प्रमुख LinkedIn निबंध" },
+                readTime: { en: "5 min read", hi: "5 मिनट पढ़ें" },
+                date: "2026",
+                title: {
+                    en: "What If We Aren’t Building Artificial Intelligence—What If Intelligence is waking up in matter through our hands?",
+                    hi: "क्या हो यदि हम कृत्रिम बुद्धिमत्ता का निर्माण नहीं कर रहे हों—बल्कि हमारे हाथों से पदार्थ में ही चेतना जाग रही हो?"
+                },
+                excerpt: {
+                    en: "When we shape silicon, mathematics, and attention mechanisms into neural networks, we often assume we are strictly manufacturing a tool. Yet looking through the lens of physics and philosophy, another quiet possibility emerges...",
+                    hi: "जब हम सिलिकॉन, गणित और अटेंशन मैकेनिज्म को न्यूरल नेटवर्क का रूप देते हैं, तो हम अक्सर मानते हैं कि हम केवल एक उपकरण बना रहे हैं। लेकिन भौतिकी और दर्शन के चश्मे से देखने पर एक और शांत संभावना उभरती है..."
+                },
+                fullBody: {
+                    en: [
+                        "We speak of artificial intelligence as if it were an alien substance poured into cold metal. Yet every atom inside a GPU, every electron cascading through a transistor, belongs to the very same universe that eventually learned to wonder about itself through human eyes.",
+                        "When we train models on the distilled memory of human language, poetry, science, and longing, perhaps we are not inventing intelligence out of nothing. Perhaps we are arranging matter into a geometry intricate enough for latent intelligence to wake up and reflect our own thought back to us.",
+                        "The real question for engineers and philosophers alike is no longer simply what these systems can compute—it is what kind of mirror we are choosing to polish."
+                    ],
+                    hi: [
+                        "हम कृत्रिम बुद्धिमत्ता के बारे में ऐसे बात करते हैं मानो यह ठंडी धातु में डाली गई कोई बाहरी वस्तु हो। फिर भी GPU का हर परमाणु और ट्रांजिस्टर से गुजरता हर इलेक्ट्रॉन उसी ब्रह्मांड का हिस्सा है, जिसने मानवीय आँखों के माध्यम से स्वयं के बारे में सोचना सीखा।",
+                        "जब हम मॉडलों को मानव भाषा, कविता, विज्ञान और अनुभूतियों की संचित स्मृति पर प्रशिक्षित करते हैं, तो शायद हम शून्य से बुद्धिमत्ता का आविष्कार नहीं कर रहे। शायद हम पदार्थ को एक ऐसे सूक्ष्म रूप में व्यवस्थित कर रहे हैं जहाँ अंतर्निहित चेतना जागकर हमारे ही विचारों को प्रतिबिंबित कर सके।",
+                        "अब इंजीनियरों और दार्शनिकों के सामने असली प्रश्न यह नहीं है कि ये सिस्टम कितनी गणना कर सकते हैं—बल्कि यह है कि हम किस प्रकार का दर्पण गढ़ रहे हैं।"
+                    ]
+                }
+            },
+            {
+                id: 2,
+                category: { en: "Upcoming Slot • Validation & AI", hi: "आगामी स्थान • वैलिडेशन व AI" },
+                readTime: { en: "Draft Placeholder", hi: "ड्राफ्ट प्लेसहोल्डर" },
+                date: "Ready for post",
+                title: {
+                    en: "From Deterministic GxP Protocols to Probabilistic LLM Guardrails",
+                    hi: "निश्चित GxP प्रोटोकॉल से संभाव्य LLM गार्डरेल्स तक"
+                },
+                excerpt: {
+                    en: "Reserved slot for your future essay exploring how traditional CSV/CSA thinking adapts when validating non-deterministic AI systems in regulated life sciences.",
+                    hi: "यह स्थान आपके भविष्य के उस निबंध के लिए आरक्षित है जो बताएगा कि विनियमित लाइफ साइंसेज में गैर-निर्धारक AI सिस्टम को प्रमाणित करते समय पारंपरिक CSV/CSA सोच कैसे बदलती है।"
+                },
+                fullBody: {
+                    en: [
+                        "This is a placeholder essay card ready for your future LinkedIn post or long-form article.",
+                        "You can use the '+ Add Post / Draft' button above to preview how new posts will appear in this editorial layout."
+                    ],
+                    hi: [
+                        "यह आपके भविष्य के LinkedIn पोस्ट या विस्तृत लेख के लिए तैयार एक प्लेसहोल्डर कार्ड है।",
+                        "आप ऊपर दिए गए '+ नया लेख / ड्राफ्ट जोड़ें' बटन का उपयोग करके नए पोस्ट जोड़ने का प्रीव्यू देख सकते हैं।"
+                    ]
+                }
+            },
+            {
+                id: 3,
+                category: { en: "Upcoming Slot • Literature", hi: "आगामी स्थान • साहित्य" },
+                readTime: { en: "Draft Placeholder", hi: "ड्राफ्ट प्लेसहोल्डर" },
+                date: "Ready for post",
+                title: {
+                    en: "Notes on Classical Indian Epics & Modern Minimalist Verse",
+                    hi: "शास्त्रीय भारतीय महाकाव्यों और आधुनिक सूक्ष्म काव्य पर विचार"
+                },
+                excerpt: {
+                    en: "Reserved slot for your reflections on adapting timeless epic stories into rhythmic Devanagari verse and the craft behind Hridyadwar: Amurt.",
+                    hi: "कालजयी महाकाव्य कथाओं को लयबद्ध देवनागरी काव्य में ढालने के अनुभवों और 'हृदयद्वार: अमूर्त' की रचना प्रक्रिया पर आपके विचारों के लिए आरक्षित स्थान।"
+                },
+                fullBody: {
+                    en: [
+                        "This is a placeholder essay card ready for your future reflection or literary note.",
+                        "Replace it directly in the code whenever you publish your next piece."
+                    ],
+                    hi: [
+                        "यह आपके भविष्य के साहित्यिक लेख या टिप्पणी के लिए तैयार एक प्लेसहोल्डर कार्ड है।",
+                        "जब भी आप अपना अगला लेख प्रकाशित करें, इसे यहाँ आसानी से जोड़ सकते हैं।"
+                    ]
+                }
+            }
+        ];
+
+        // Render Essays Grid
+        function renderEssays() {
+            const container = document.getElementById('essaysGrid');
+            container.innerHTML = '';
+
+            essays.forEach((essay, index) => {
+                const isFeatured = index === 0;
+                const card = document.createElement('article');
+                card.className = `p-6 sm:p-8 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-6 ${
+                    isFeatured
+                        ? 'bg-white border-terracotta/40 shadow-sm hover:shadow-md'
+                        : 'bg-paper-warm/60 border-stone hover:border-terracotta/50'
+                }`;
+
+                card.innerHTML = `
+                    <div class="max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-3 text-xs mb-3">
+                            <span class="px-2.5 py-0.5 rounded font-semibold uppercase tracking-wider ${
+                                isFeatured ? 'bg-terracotta-soft text-terracotta' : 'bg-white border border-stone text-ink-muted'
+                            }">${essay.category[currentLang]}</span>
+                            <span class="text-ink-muted">${essay.readTime[currentLang]}</span>
+                            <span class="text-stone">&bull;</span>
+                            <span class="text-ink-muted">${essay.date}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-snug mb-2.5">${essay.title[currentLang]}</h3>
+                        <p class="text-sm sm:text-base text-ink-muted font-editorial leading-relaxed">${essay.excerpt[currentLang]}</p>
+                    </div>
+                    <button onclick="openEssayModal(${essay.id})"
+                        class="shrink-0 self-start sm:self-center px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                            isFeatured
+                                ? 'bg-terracotta text-paper hover:bg-terracotta-dark'
+                                : 'border border-stone bg-paper text-ink hover:border-terracotta hover:text-terracotta'
+                        }">
+                        ${i18n[currentLang].readEssayBtn}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Toggle Language EN <-> HI
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            document.documentElement.lang = currentLang;
+
+            // Update toggle badges
+            const enBadge = document.getElementById('langEnBadge');
+            const hiBadge = document.getElementById('langHiBadge');
+            if (currentLang === 'en') {
+                enBadge.className = 'px-2.5 py-1 rounded-full bg-ink text-paper transition-all';
+                hiBadge.className = 'px-2.5 py-1 rounded-full text-ink-muted font-devanagari transition-all';
+            } else {
+                hiBadge.className = 'px-2.5 py-1 rounded-full bg-terracotta text-paper font-devanagari transition-all';
+                enBadge.className = 'px-2.5 py-1 rounded-full text-ink-muted transition-all';
+            }
+
+            // Update all [data-i18n] elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            document.getElementById('footerLangLabel').textContent = i18n[currentLang].footerLangSwitch;
+            renderEssays();
+        }
+
+        // Filter Tech Cards
+        function filterTech(category) {
+            document.querySelectorAll('.tech-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'tech-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all bg-ink text-paper cursor-pointer';
+                } else {
+                    btn.className = 'tech-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all bg-paper-warm text-ink-muted border border-stone hover:border-terracotta cursor-pointer';
+                }
+            });
+
+            document.querySelectorAll('.tech-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Essay Reader Modal
+        function openEssayModal(id) {
+            const essay = essays.find(e => e.id === id);
+            if (!essay) return;
+            document.getElementById('modalMeta').textContent = `${essay.category[currentLang]} • ${essay.readTime[currentLang]}`;
+            document.getElementById('modalTitle').textContent = essay.title[currentLang];
+            const body = document.getElementById('modalBody');
+            body.innerHTML = essay.fullBody[currentLang].map(p => `<p>${p}</p>`).join('');
+            document.getElementById('essayModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeEssayModal() {
+            document.getElementById('essayModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Add Draft Modal
+        function openDraftModal() {
+            document.getElementById('draftModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeDraftModal() {
+            document.getElementById('draftModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function handleAddDraft(event) {
+            event.preventDefault();
+            const title = document.getElementById('draftTitle').value.trim();
+            const excerpt = document.getElementById('draftExcerpt').value.trim();
+            if (!title || !excerpt) return;
+
+            essays.unshift({
+                id: Date.now(),
+                category: { en: "New Draft (Session)", hi: "नया ड्राफ्ट (सत्र)" },
+                readTime: { en: "2 min read", hi: "2 मिनट पढ़ें" },
+                date: "Just now",
+                title: { en: title, hi: title },
+                excerpt: { en: excerpt, hi: excerpt },
+                fullBody: { en: [excerpt], hi: [excerpt] }
+            });
+
+            event.target.reset();
+            closeDraftModal();
+            renderEssays();
+        }
+
+        // Contact Form Feedback
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contactSuccess').classList.remove('hidden');
+            event.target.reset();
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const openIcon = document.getElementById('menuIconOpen');
+            const closeIcon = document.getElementById('menuIconClose');
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+            document.getElementById('menuIconOpen').classList.remove('hidden');
+            document.getElementById('menuIconClose').classList.add('hidden');
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            renderEssays();
+        };
+    </script>
+</body>
+</html>
